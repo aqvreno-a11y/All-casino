@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VIP Game Support</title>
+    <title>VIP Game Support Center</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -30,32 +30,36 @@
             overflow-x: hidden;
             min-height: 100vh;
             background-image: radial-gradient(circle at top right, #1f2937 0%, #070a13 50%);
+            padding-bottom: 100px; /* Space for floating button */
         }
 
-        /* --- HEADER & TICKER --- */
-        .top-bar { padding: 20px; text-align: center; position: relative; }
-        .top-bar h1 { 
+        /* --- HEADER --- */
+        .header-section { padding: 30px 20px 15px; text-align: center; }
+        .header-section h1 { 
             font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 800; 
             color: var(--gold); text-transform: uppercase; letter-spacing: 1px;
-            text-shadow: 0 0 15px var(--gold-glow);
+            text-shadow: 0 0 20px var(--gold-glow); line-height: 1.3;
         }
-        .top-bar p { font-size: 12px; color: var(--text-muted); margin-top: 5px; }
+        .header-section p { font-size: 12px; color: var(--text-muted); margin-top: 8px; font-weight: 500; }
 
-        .live-ticker { 
-            background: #111827; border-top: 1px solid #1f2937; border-bottom: 1px solid #1f2937; 
-            padding: 10px 0; overflow: hidden; white-space: nowrap; display: flex; align-items: center; 
-            margin-top: 15px;
+        /* --- PREMIUM TRUST BANNER (Replaced Live Ticker) --- */
+        .trust-banner {
+            margin: 15px 20px; padding: 15px;
+            background: linear-gradient(90deg, rgba(31, 41, 55, 0.8) 0%, rgba(17, 24, 39, 0.8) 100%);
+            border: 1px solid rgba(250, 204, 21, 0.2); border-radius: 12px;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4), inset 0 0 20px rgba(250, 204, 21, 0.05);
+            backdrop-filter: blur(10px);
         }
-        .live-badge { background: var(--danger); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; margin-left: 15px; margin-right: 10px; animation: pulse 1.5s infinite; }
-        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
-        .ticker-wrap { overflow: hidden; width: 100%; }
-        .ticker-content { display: inline-block; animation: ticker 20s linear infinite; }
-        .ticker-content span { font-size: 12px; color: var(--text-muted); margin-right: 30px; font-weight: 500; }
-        .ticker-content span i { color: var(--gold); margin-right: 5px; }
-        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .trust-banner i { color: var(--gold); font-size: 18px; animation: pulse 2s infinite; }
+        .trust-text { 
+            font-size: 13px; font-weight: 700; color: #e5e7eb; text-align: center; line-height: 1.4;
+        }
+        .trust-text span { display: block; font-size: 11px; color: var(--gold); font-weight: 600; margin-top: 2px; }
+        @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.8; } 100% { transform: scale(1); opacity: 1; } }
 
         /* --- GAME GRID --- */
-        .container { padding: 20px 15px; max-width: 600px; margin: 0 auto; }
+        .container { padding: 10px 15px; max-width: 600px; margin: 0 auto; }
         .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
         
         .game-card { 
@@ -65,33 +69,55 @@
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             box-shadow: 0 4px 15px rgba(0,0,0,0.4);
             display: flex; flex-direction: column; align-items: center; gap: 12px;
+            position: relative; overflow: hidden;
         }
         .game-card:hover, .game-card:active { 
             transform: translateY(-4px) scale(0.98); 
             border-color: var(--gold); box-shadow: 0 10px 25px var(--gold-glow); 
         }
-
-        .game-logo { 
-            width: 100%; padding: 12px 5px; border-radius: 10px; 
-            font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 16px; 
-            text-transform: uppercase; letter-spacing: 0.5px;
+        /* Subtle shine effect on hover */
+        .game-card::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg); transition: 0.5s;
         }
-        .game-name { font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.5px; }
+        .game-card:hover::before { left: 150%; }
 
-        /* Game Specific Colors */
-        .bg-4rabet { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: #fff; }
-        .bg-crorebet { background: linear-gradient(135deg, #b45309, #f59e0b); color: #000; }
-        .bg-stark { background: linear-gradient(135deg, #4c1d95, #8b5cf6); color: #fff; }
-        .bg-parimatch { background: #000; color: #d3f000; border: 1px solid #d3f000; text-shadow: 0 0 10px rgba(211,240,0,0.5); }
-        .bg-luckystar { background: linear-gradient(135deg, #047857, #10b981); color: #fff; }
-        .bg-valorbet { background: #000; color: #fff; border: 1px solid #f97316; }
-        .bg-1win { background: linear-gradient(135deg, #0369a1, #0ea5e9); color: #fff; }
-        .bg-desi { background: linear-gradient(135deg, #15803d, #ca8a04); color: #fff; }
-        .bg-topx { background: #000; color: #ef4444; border: 1px solid #ef4444; }
-        .bg-1xbet { background: linear-gradient(135deg, #1e40af, #2563eb); color: #fff; }
-        .bg-batery { background: linear-gradient(135deg, #9d174d, #db2777); color: #fff; }
+        /* --- SUPER REALISTIC CSS LOGOS --- */
+        .game-logo-box { 
+            width: 100%; height: 60px; border-radius: 12px; 
+            display: flex; justify-content: center; align-items: center;
+            font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 18px; 
+            text-transform: uppercase; letter-spacing: 0.5px; overflow: hidden;
+        }
+        
+        /* 4RABET */
+        .logo-4rabet { background: #0056b3; color: #fff; box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2); }
+        /* CRORE BET */
+        .logo-crorebet { background: #eab308; color: #000; box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2); }
+        /* STARK BET */
+        .logo-stark { background: #7c3aed; color: #fff; }
+        /* PARIMATCH */
+        .logo-parimatch { background: #000; color: #d3f000; border: 2px solid #d3f000; text-shadow: 0 0 10px rgba(211,240,0,0.6); font-style: italic; }
+        /* LUCKY STAR */
+        .logo-luckystar { background: #10b981; color: #fff; }
+        /* VALOR BET */
+        .logo-valorbet { background: #000; color: #fff; border: 2px solid #f97316; }
+        .logo-valorbet span { color: #f97316; }
+        /* 1WIN */
+        .logo-1win { background: linear-gradient(135deg, #0369a1, #0ea5e9); color: #fff; }
+        /* DESI CASINO */
+        .logo-desi { background: linear-gradient(90deg, #15803d, #ca8a04); color: #fff; font-size: 15px; }
+        /* TOPX */
+        .logo-topx { background: #000; color: #ef4444; border: 2px solid #ef4444; }
+        /* 1XBET */
+        .logo-1xbet { background: #1d4ed8; color: #fff; font-family: 'Arial Black', sans-serif; }
+        /* BATERY BET */
+        .logo-batery { background: #be185d; color: #fff; }
 
-        /* --- FORM OVERLAY (FULL SCREEN SLIDE) --- */
+        .game-name { font-size: 13px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.5px; }
+
+        /* --- FORM OVERLAY (SLIDES UP) --- */
         #form-overlay { 
             position: fixed; inset: 0; background: var(--bg-dark); 
             z-index: 9999; transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -101,14 +127,13 @@
 
         .form-header { 
             display: flex; align-items: center; gap: 15px; padding: 20px; 
-            background: rgba(17, 24, 39, 0.9); backdrop-filter: blur(10px);
+            background: rgba(17, 24, 39, 0.95); backdrop-filter: blur(10px);
             position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border-color);
         }
         .back-btn { 
             background: #1f2937; border: 1px solid #374151; color: #fff; 
-            width: 40px; height: 40px; border-radius: 50%; font-size: 16px; 
-            cursor: pointer; display: flex; justify-content: center; align-items: center;
-            transition: 0.2s;
+            width: 42px; height: 42px; border-radius: 50%; font-size: 16px; 
+            cursor: pointer; display: flex; justify-content: center; align-items: center; transition: 0.2s;
         }
         .back-btn:active { transform: scale(0.9); background: #374151; }
         .form-title { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 800; color: var(--gold); text-transform: uppercase; }
@@ -139,17 +164,17 @@
 
         /* --- FLOATING SUPPORT BUTTON --- */
         .floating-tg {
-            position: fixed; bottom: 25px; right: 20px; background: #229ED9; color: #fff;
+            position: fixed; bottom: 20px; right: 20px; background: #229ED9; color: #fff;
             padding: 14px 22px; border-radius: 30px; font-weight: 700; font-size: 14px;
             display: flex; align-items: center; gap: 10px; text-decoration: none;
             box-shadow: 0 10px 25px rgba(34, 158, 217, 0.4); z-index: 1000;
             animation: float 3s ease-in-out infinite;
         }
-        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-8px); } 100% { transform: translateY(0px); } }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0px); } }
 
         /* --- SUCCESS POPUP --- */
         #successModal { 
-            position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); 
+            position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); 
             display: none; justify-content: center; align-items: center; z-index: 10000; padding: 20px;
         }
         .modal-content { 
@@ -169,40 +194,56 @@
 </head>
 <body>
 
-    <!-- MAIN SCREEN (GAME GRID) -->
-    <div id="main-screen">
-        <div class="top-bar">
-            <h1>SELECT YOUR GAME</h1>
-            <p>Jis game mein issue hai uspe click karein / जिस गेम में समस्या है उसे चुनें</p>
-            
-            <!-- LIVE TICKER -->
-            <div class="live-ticker">
-                <span class="live-badge">LIVE</span>
-                <div class="ticker-wrap">
-                    <div class="ticker-content">
-                        <span><i class="fas fa-check-circle" style="color:#10b981;"></i> Amit's withdrawal of ₹5,000 is successful.</span>
-                        <span><i class="fas fa-spinner fa-spin"></i> Priya's KYC is under review.</span>
-                        <span><i class="fas fa-check-circle" style="color:#10b981;"></i> Rahul deposited ₹1,000.</span>
-                        <!-- Loop -->
-                        <span><i class="fas fa-check-circle" style="color:#10b981;"></i> Amit's withdrawal of ₹5,000 is successful.</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- HEADER -->
+    <div class="header-section">
+        <h1>SELECT YOUR GAME<br><span style="font-size: 18px;">अपना गेम चुनें</span></h1>
+        <p>Jis game mein issue hai uspe click karein / जिस गेम में समस्या है उसे चुनें</p>
+    </div>
 
-        <div class="container">
-            <div class="game-grid">
-                <div class="game-card" onclick="openForm('4RABET')"><div class="game-logo bg-4rabet">4RABET</div><div class="game-name">4rabet</div></div>
-                <div class="game-card" onclick="openForm('CRORE BET')"><div class="game-logo bg-crorebet">CRORE BET</div><div class="game-name">Crore Bet</div></div>
-                <div class="game-card" onclick="openForm('STARK BET')"><div class="game-logo bg-stark">STARK BET</div><div class="game-name">Stark Bet</div></div>
-                <div class="game-card" onclick="openForm('PARIMATCH')"><div class="game-logo bg-parimatch">PARIMATCH</div><div class="game-name">Parimatch</div></div>
-                <div class="game-card" onclick="openForm('LUCKY STAR')"><div class="game-logo bg-luckystar">LUCKY STAR</div><div class="game-name">Lucky Star</div></div>
-                <div class="game-card" onclick="openForm('VALOR BET')"><div class="game-logo bg-valorbet">VALOR <span style="color:#f97316;">BET</span></div><div class="game-name">Valor Bet</div></div>
-                <div class="game-card" onclick="openForm('1WIN')"><div class="game-logo bg-1win">1WIN</div><div class="game-name">1win</div></div>
-                <div class="game-card" onclick="openForm('DESI CASINO')"><div class="game-logo bg-desi">DESI CASINO</div><div class="game-name">Desi Casino</div></div>
-                <div class="game-card" onclick="openForm('TOPX')"><div class="game-logo bg-topx">TOPX</div><div class="game-name">TopX</div></div>
-                <div class="game-card" onclick="openForm('1XBET')"><div class="game-logo bg-1xbet">1XBET</div><div class="game-name">1xBet</div></div>
-                <div class="game-card" onclick="openForm('BATERY BET')"><div class="game-logo bg-batery">BATERY BET</div><div class="game-name">Batery Bet</div></div>
+    <!-- PREMIUM TRUST BANNER -->
+    <div class="trust-banner">
+        <i class="fas fa-shield-alt"></i>
+        <div class="trust-text">
+            100% Secure & Trusted Support
+            <span>24/7 Premium Help | तुरंत सहायता प्राप्त करें</span>
+        </div>
+    </div>
+
+    <!-- GAME GRID -->
+    <div class="container">
+        <div class="game-grid">
+            <div class="game-card" onclick="openForm('4RABET')">
+                <div class="game-logo-box logo-4rabet">4RABET</div><div class="game-name">4rabet</div>
+            </div>
+            <div class="game-card" onclick="openForm('CRORE BET')">
+                <div class="game-logo-box logo-crorebet">CRORE BET</div><div class="game-name">Crore Bet</div>
+            </div>
+            <div class="game-card" onclick="openForm('STARK BET')">
+                <div class="game-logo-box logo-stark">STARK BET</div><div class="game-name">Stark Bet</div>
+            </div>
+            <div class="game-card" onclick="openForm('PARIMATCH')">
+                <div class="game-logo-box logo-parimatch">PARIMATCH</div><div class="game-name">Parimatch</div>
+            </div>
+            <div class="game-card" onclick="openForm('LUCKY STAR')">
+                <div class="game-logo-box logo-luckystar">LUCKY STAR</div><div class="game-name">Lucky Star</div>
+            </div>
+            <div class="game-card" onclick="openForm('VALOR BET')">
+                <div class="game-logo-box logo-valorbet">VALOR <span>BET</span></div><div class="game-name">Valor Bet</div>
+            </div>
+            <div class="game-card" onclick="openForm('1WIN')">
+                <div class="game-logo-box logo-1win">1WIN</div><div class="game-name">1win</div>
+            </div>
+            <div class="game-card" onclick="openForm('DESI CASINO')">
+                <div class="game-logo-box logo-desi">DESI CASINO</div><div class="game-name">Desi Casino</div>
+            </div>
+            <div class="game-card" onclick="openForm('TOPX')">
+                <div class="game-logo-box logo-topx">TOPX</div><div class="game-name">TopX</div>
+            </div>
+            <div class="game-card" onclick="openForm('1XBET')">
+                <div class="game-logo-box logo-1xbet">1XBET</div><div class="game-name">1xBet</div>
+            </div>
+            <div class="game-card" onclick="openForm('BATERY BET')">
+                <div class="game-logo-box logo-batery">BATERY BET</div><div class="game-name">Batery Bet</div>
             </div>
         </div>
     </div>
