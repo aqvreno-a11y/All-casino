@@ -30,8 +30,8 @@
             overflow-x: hidden;
             min-height: 100vh;
             background-image: 
-                radial-gradient(circle at 15% 50%, rgba(250, 204, 21, 0.04) 0%, transparent 50%),
-                radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.04) 0%, transparent 50%);
+                radial-gradient(circle at 15% 50%, rgba(250, 204, 21, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.03) 0%, transparent 50%);
             padding-bottom: 50px; 
         }
 
@@ -69,47 +69,54 @@
         .game-card { 
             background: linear-gradient(180deg, #0d131f 0%, #05080f 100%); 
             border: 1px solid var(--border-color); border-radius: 16px; 
-            padding: 15px 10px; text-align: center; cursor: pointer; 
+            padding: 12px; text-align: center; cursor: pointer; 
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-            display: flex; flex-direction: column; align-items: center; gap: 12px;
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
             position: relative; overflow: hidden;
         }
         .game-card:hover, .game-card:active { 
             transform: translateY(-5px) scale(0.97); 
             border-color: var(--gold); box-shadow: 0 12px 25px rgba(0,0,0,0.6), 0 0 15px var(--gold-glow); 
         }
-        .game-card::before {
-            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
-            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 100%);
-            transform: skewX(-25deg); transition: 0.5s;
-        }
-        .game-card:hover::before { left: 150%; }
 
-        /* --- BIGGER & BETTER LOGO BOX --- */
+        /* --- PREMIUM LOGO BOX (No harsh borders) --- */
         .game-logo-box { 
-            width: 100%; height: 90px; /* Size bada kar diya */
+            width: 100%; height: 85px; 
             border-radius: 12px; 
             display: flex; justify-content: center; align-items: center;
-            background: #0a0f18; 
-            padding: 5px; /* Padding kam kar di */
+            /* Glass effect for white backgrounds to blend in */
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            padding: 8px; 
             overflow: hidden;
-            border: 1px solid #1e293b; position: relative;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
         }
         
         .game-logo-box img { 
             width: 100%; height: 100%; 
-            object-fit: contain; /* Image puri tarah fit hogi */
-            border-radius: 8px; transition: 0.3s;
-            filter: drop-shadow(0 0 8px rgba(255,255,255,0.1)); /* Halka sa glow */
+            object-fit: contain; 
+            border-radius: 8px; 
+            transition: 0.3s;
+            /* Adding drop shadow to give it a 3D pop */
+            filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.4));
         }
         .game-card:hover .game-logo-box img { 
-            transform: scale(1.08); /* Hover par image thodi badhegi */
-            filter: drop-shadow(0 0 12px var(--gold-glow));
+            transform: scale(1.1); 
+            filter: drop-shadow(0px 6px 10px rgba(250, 204, 21, 0.3));
         }
 
         .game-name { font-size: 13px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; transition: 0.3s; }
         .game-card:hover .game-name { color: #fff; }
+
+        /* --- LUCKY STAR CSS FALLBACK LOGO --- */
+        .lucky-star-css-logo {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 18px;
+            color: #10b981; text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+            letter-spacing: 1px;
+        }
+        .lucky-star-css-logo i { color: #facc15; font-size: 22px; animation: starGlow 2s infinite alternate; }
+        @keyframes starGlow { from { text-shadow: 0 0 10px #facc15; } to { text-shadow: 0 0 20px #facc15, 0 0 30px #facc15; } }
 
         /* --- FORM OVERLAY --- */
         #form-overlay { 
@@ -263,11 +270,13 @@
                 <div class="game-name">Parimatch</div>
             </div>
 
-            <!-- LUCKY STAR -->
+            <!-- LUCKY STAR (Premium CSS Fallback) -->
             <div class="game-card" onclick="openForm('LUCKY STAR')">
                 <div class="game-logo-box">
-                    <!-- Lucky Star ke liye maine direct link daal diya hai, baaki aap upload kar sakte hain -->
-                    <img src="https://play-lh.googleusercontent.com/8v4WcV8y8k_d89iN6n7rB6wXz9P-_Xq0uM4P2hXb9yY8J1W5R_k4V5t7z9b0X2y3w" alt="LUCKY STAR" onerror="this.src='luckystar.png'">
+                    <!-- Yahan CSS wala premium text logo laga diya hai -->
+                    <div class="lucky-star-css-logo">
+                        <i class="fas fa-star"></i> LUCKY STAR
+                    </div>
                 </div>
                 <div class="game-name">Lucky Star</div>
             </div>
